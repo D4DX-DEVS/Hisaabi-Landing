@@ -72,21 +72,8 @@ export default defineConfig([
 ])
 ```
 
-## Deploy (Cloudflare Workers, static assets)
-
-Hosted as the `hisaabi-landing` Worker on the bodhanam@d4dx.co Cloudflare account.
-The default wrangler login on this PC is another project's, so point wrangler at the
-Hisaabi profile first:
-
-```powershell
-$env:XDG_CONFIG_HOME = "C:\Users\shahjaz\.wrangler-hisaabi"
-npm run deploy   # builds, then wrangler deploy
-```
-
-If the profile login has expired: `npx wrangler login` in the same shell.
-
 ## Environment
 
 All site values (UPI id, bank details, contact, store and legal links) are read from `.env` via `src/config.ts`.
 Copy `.env.example` to `.env` and fill it in. `.env` is gitignored. The build fails if any key is missing,
-so a host (Netlify, etc.) must have the same `VITE_*` variables set in its dashboard.
+so Netlify must have the same `VITE_*` variables set (Site settings > Environment variables).
