@@ -289,13 +289,17 @@ const Support = () => {
       <div className="absolute -top-24 right-0 w-[520px] h-[520px] bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
 
-        {/* Hero row */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        {/* Hero card: text left, phone right, one box */}
+        <div className="relative rounded-3xl border border-primary/15 bg-gradient-to-br from-primary/10 via-primary/5 to-white overflow-hidden px-6 py-10 md:px-12">
+        <div className="absolute -left-16 bottom-0 w-72 h-72 bg-primary/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute right-10 -top-16 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="relative grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 lg:gap-14 items-center">
           <motion.div
             initial={{ opacity: 0, x: -30, y: 20 }}
             animate={{ opacity: 1, x: 0, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
+            <div className="h-1 w-24 rounded-full bg-primary mb-4" />
             <span className="inline-block rounded-full bg-primary/10 text-primary text-sm font-semibold px-4 py-1.5 mb-5">
               Support This Noble Cause
             </span>
@@ -350,8 +354,9 @@ const Support = () => {
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             className="relative"
           >
-            <PhoneShowcase screens={SCREENSHOTS} className="my-10 lg:ml-auto lg:mr-16" />
+            <PhoneShowcase screens={SCREENSHOTS} className="my-6 lg:mr-8" />
           </motion.div>
+        </div>
         </div>
 
         {/* Donate strip */}
