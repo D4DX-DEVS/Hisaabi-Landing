@@ -180,7 +180,7 @@ const PhoneShowcase = ({ screens, className = "" }: { screens: string[]; classNa
   }, [screens.length]);
 
   return (
-    <div className={`relative mx-auto w-[250px] sm:w-[290px] ${className}`}>
+    <div className={`relative mx-auto w-[210px] sm:w-[250px] ${className}`}>
       <div className="absolute -inset-12 rounded-full bg-gradient-to-br from-primary/35 via-primary/15 to-transparent" />
       <div className="absolute -inset-20 rounded-full border border-primary/20" />
       <div className="absolute -inset-5 rounded-full border border-primary/25" />
