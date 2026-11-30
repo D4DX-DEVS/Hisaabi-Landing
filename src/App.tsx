@@ -20,6 +20,8 @@ import {
   ArrowRight
 } from 'lucide-react';
 
+const SCREENSHOTS = Array.from({ length: 9 }, (_, i) => `/assets/ss${i + 1}.jpeg`);
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = React.useState(false);
 
@@ -126,17 +128,7 @@ const Features = () => {
 };
 
 const Screenshots = () => {
-  const screenshots = [
-    "/assets/ss1.jpeg",
-    "/assets/ss2.jpeg",
-    "/assets/ss3.jpeg",
-    "/assets/ss4.jpeg",
-    "/assets/ss5.jpeg",
-    "/assets/ss6.jpeg",
-    "/assets/ss7.jpeg",
-    "/assets/ss8.jpeg",
-    "/assets/ss9.jpeg",
-  ];
+  const screenshots = SCREENSHOTS;
   const points = ["Easy to use", "Fast & Reliable", "Secure & Private", "Cross-platform"];
 
   return (
@@ -272,20 +264,6 @@ const PhoneShowcase = ({ screens, className = "" }: { screens: string[]; classNa
   );
 };
 
-// Real photo of a hand holding a phone (app screenshot composited on the screen) in a soft green arch with real leaf photos.
-// Several screens crossfade; one stays still.
-const PhotoPhone = ({ src, className = "" }: { src: string; className?: string }) => (
-  <div className={`relative aspect-[398/1000] ${className}`}>
-    <div className="absolute -inset-x-[35%] inset-y-[10%] rounded-full bg-primary/20 blur-3xl" />
-    <img
-      src={src}
-      alt="Hisaabi app in hand"
-      className="absolute inset-0 w-full h-full object-contain"
-      style={{ WebkitMaskImage: "linear-gradient(to bottom, #000 88%, transparent 100%)", maskImage: "linear-gradient(to bottom, #000 88%, transparent 100%)" }}
-    />
-  </div>
-);
-
 const Support = () => {
   const [copied, setCopied] = useState(false);
   const [ml, setMl] = useState(true);
@@ -372,7 +350,7 @@ const Support = () => {
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             className="relative"
           >
-            <PhotoPhone src="/assets/hand/ph9.webp" className="mx-auto w-full max-w-[250px]" />
+            <PhoneShowcase screens={SCREENSHOTS} className="my-10 lg:ml-auto lg:mr-16" />
           </motion.div>
         </div>
 
