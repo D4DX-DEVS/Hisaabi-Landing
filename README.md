@@ -71,9 +71,3 @@ export default defineConfig([
   },
 ])
 ```
-
-## Environment
-
-All site values (UPI id, bank details, contact, store and legal links) are read from `.env` via `src/config.ts`.
-Copy `.env.example` to `.env` and fill it in. `.env` is gitignored. The build fails if any key is missing,
-so Netlify must have the same `VITE_*` variables set (Site settings > Environment variables).
