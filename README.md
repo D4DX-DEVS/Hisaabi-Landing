@@ -84,3 +84,9 @@ npm run deploy   # builds, then wrangler deploy
 ```
 
 If the profile login has expired: `npx wrangler login` in the same shell.
+
+## Environment
+
+All site values (UPI id, bank details, contact, store and legal links) are read from `.env` via `src/config.ts`.
+Copy `.env.example` to `.env` and fill it in. `.env` is gitignored. The build fails if any key is missing,
+so a host (Netlify, etc.) must have the same `VITE_*` variables set in its dashboard.

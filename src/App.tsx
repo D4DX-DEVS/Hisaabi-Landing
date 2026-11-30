@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { config } from './config';
 import { Button } from './components/ui/button';
 import { 
   BookOpen, 
@@ -289,7 +290,7 @@ const PhotoPhone = ({ src, className = "" }: { src: string; className?: string }
 const Support = () => {
   const [copied, setCopied] = useState(false);
   const [ml, setMl] = useState(true);
-  const upiId = "vyapar.176971524101@hdfcbank";
+  const upiId = config.upiId;
 
   const handleCopy = () => {
     navigator.clipboard.writeText(upiId);
@@ -297,14 +298,7 @@ const Support = () => {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const bank = [
-    ["Account Name", "D4DX INNOVATIONS LLP"],
-    ["TID", "82182968"],
-    ["Bank", "HDFC SmartHub Vyapar"],
-    ["Account number", "50200102639272"],
-    ["IFSC code", "HDFC0002811"],
-    ["Branch", "CIVIL STATION"],
-  ];
+  const bank = config.bank;
 
   return (
     <section id="support" className="pt-32 pb-16 relative z-10 bg-white overflow-hidden">
@@ -353,12 +347,12 @@ const Support = () => {
             </div>
 
             <div className="flex flex-wrap gap-3">
-              <a href="https://rzp.io/rzp/muhasabah-app" target="_blank" rel="noreferrer">
+              <a href={config.razorpayUrl} target="_blank" rel="noreferrer">
                 <Button className="h-12 px-7 text-base rounded-full shadow-md">
                   <Heart className="mr-2 h-5 w-5" /> Support Now
                 </Button>
               </a>
-              <a href="https://hisaabi.faith" target="_blank" rel="noreferrer">
+              <a href={config.webEditionUrl} target="_blank" rel="noreferrer">
                 <Button variant="outline" className="h-12 px-7 text-base rounded-full border-primary text-primary hover:bg-primary/10">
                   <Globe className="mr-2 h-5 w-5" /> Web Edition
                 </Button>
@@ -430,11 +424,11 @@ const Support = () => {
 
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-8 text-sm">
           <span className="font-semibold text-foreground">For queries, please contact us</span>
-          <a href="mailto:info@d4dx.co" className="flex items-center gap-2 text-primary font-medium hover:text-primary/80 transition-colors">
-            <Mail className="h-4 w-4 shrink-0" /> info@d4dx.co
+          <a href={`mailto:${config.email}`} className="flex items-center gap-2 text-primary font-medium hover:text-primary/80 transition-colors">
+            <Mail className="h-4 w-4 shrink-0" /> {config.email}
           </a>
-          <a href="tel:+919895804006" className="flex items-center gap-2 text-primary font-medium hover:text-primary/80 transition-colors">
-            <Phone className="h-4 w-4 shrink-0" /> +91 98958 04006
+          <a href={`tel:${config.phoneTel}`} className="flex items-center gap-2 text-primary font-medium hover:text-primary/80 transition-colors">
+            <Phone className="h-4 w-4 shrink-0" /> {config.phoneDisplay}
           </a>
         </div>
       </div>
@@ -471,13 +465,13 @@ const Download = () => {
             </div>
             <div className="hidden lg:block h-14 w-px bg-white/25" />
             <div className="flex flex-wrap gap-3 items-center">
-              <a href="https://apps.apple.com/in/app/hisaabi/id1620752442" target="_blank" rel="noreferrer" className="hover:opacity-80 transition-opacity">
+              <a href={config.appStoreUrl} target="_blank" rel="noreferrer" className="hover:opacity-80 transition-opacity">
                 <img src="/assets/appstore.png" alt="Download on the App Store" className="h-12 w-auto object-contain" />
               </a>
-              <a href="https://play.google.com/store/apps/details?id=app.hisaabi" target="_blank" rel="noreferrer" className="hover:opacity-80 transition-opacity">
+              <a href={config.playStoreUrl} target="_blank" rel="noreferrer" className="hover:opacity-80 transition-opacity">
                 <img src="/assets/playstore.png" alt="Get it on Google Play" className="h-12 w-auto object-contain" />
               </a>
-              <a href="https://hisaabi.faith" target="_blank" rel="noreferrer" className="hover:opacity-80 transition-opacity">
+              <a href={config.webEditionUrl} target="_blank" rel="noreferrer" className="hover:opacity-80 transition-opacity">
                 <div className="h-12 px-4 rounded-xl bg-black border border-slate-500 text-white flex items-center gap-2.5 text-left">
                   <Globe className="h-7 w-7" />
                   <div className="leading-tight">
@@ -518,19 +512,22 @@ const Footer = () => {
             <ul className="space-y-3 text-sm text-slate-300/80">
               <li className="flex items-start gap-3">
                 <Mail className="h-5 w-5 text-primary shrink-0" />
-                <a href="mailto:info@d4dx.co" className="hover:text-white transition-colors">info@d4dx.co</a>
+                <a href={`mailto:${config.email}`} className="hover:text-white transition-colors">{config.email}</a>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-primary shrink-0" />
                 <span className="leading-relaxed">
-                  D4DX Innovations LLP<br />
-                  AMH Tower, First Floor, 63/3965 B,<br />
-                  Mavoor Rd, Thiruthiyad, Kozhikode 673004
+                  {config.addressLines.map((line, i) => (
+                    <React.Fragment key={i}>
+                      {i > 0 && <br />}
+                      {line}
+                    </React.Fragment>
+                  ))}
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <Phone className="h-5 w-5 text-primary shrink-0" />
-                <a href="tel:+919895804006" className="hover:text-white transition-colors">+91 98958 04006</a>
+                <a href={`tel:${config.phoneTel}`} className="hover:text-white transition-colors">{config.phoneDisplay}</a>
               </li>
             </ul>
           </div>
@@ -545,13 +542,13 @@ const Footer = () => {
           <div>
             <p>© 2026 Hisaabi. All rights reserved.</p>
             <p className="mt-1">
-              Powered by <a href="https://d4dx.co/" target="_blank" rel="noreferrer" className="text-white font-medium hover:text-primary transition-colors">D4DX</a>
+              Powered by <a href={config.companyUrl} target="_blank" rel="noreferrer" className="text-white font-medium hover:text-primary transition-colors">D4DX</a>
             </p>
           </div>
           <div className="flex gap-6">
-            <a href="https://d4dx.co/" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="https://d4dx.co/" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Terms of Service</a>
-            <a href="https://d4dx.co/contacts-us/" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Contact Us</a>
+            <a href={config.privacyUrl} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Privacy Policy</a>
+            <a href={config.termsUrl} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Terms of Service</a>
+            <a href={config.contactUsUrl} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Contact Us</a>
           </div>
         </div>
       </div>
