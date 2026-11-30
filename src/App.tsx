@@ -17,7 +17,6 @@ import {
   Phone,
   Globe,
   Languages,
-  ArrowRight
 } from 'lucide-react';
 
 const SCREENSHOTS = Array.from({ length: 9 }, (_, i) => `/assets/ss${i + 1}.jpeg`);
@@ -52,7 +51,6 @@ const Navbar = () => {
           <div className="hidden md:block">
             <div className="ml-10 flex items-baseline space-x-8">
               <a href="#features" onClick={(e) => handleScroll(e, 'features')} className="text-muted-foreground hover:text-primary transition-colors text-sm font-medium">Features</a>
-              <a href="#screenshots" onClick={(e) => handleScroll(e, 'screenshots')} className="text-muted-foreground hover:text-primary transition-colors text-sm font-medium">App</a>
               <a href="#about" onClick={(e) => handleScroll(e, 'about')} className="text-muted-foreground hover:text-primary transition-colors text-sm font-medium">About</a>
               <a href="#support" onClick={(e) => handleScroll(e, 'support')} className="text-muted-foreground hover:text-primary transition-colors text-sm font-medium">Support</a>
               <a href="#download" onClick={(e) => handleScroll(e, 'download')}>
@@ -71,7 +69,6 @@ const Navbar = () => {
         <div className="md:hidden glass absolute top-20 left-0 w-full rounded-2xl border border-border/50 shadow-lg overflow-hidden">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white/50">
             <a href="#features" onClick={(e) => handleScroll(e, 'features')} className="block px-3 py-2 rounded-xl text-base font-medium text-foreground hover:text-primary hover:bg-white/60">Features</a>
-            <a href="#screenshots" onClick={(e) => handleScroll(e, 'screenshots')} className="block px-3 py-2 rounded-xl text-base font-medium text-foreground hover:text-primary hover:bg-white/60">App</a>
             <a href="#about" onClick={(e) => handleScroll(e, 'about')} className="block px-3 py-2 rounded-xl text-base font-medium text-foreground hover:text-primary hover:bg-white/60">About</a>
             <a href="#support" onClick={(e) => handleScroll(e, 'support')} className="block px-3 py-2 rounded-xl text-base font-medium text-foreground hover:text-primary hover:bg-white/60">Support</a>
             <a href="#download" onClick={(e) => handleScroll(e, 'download')} className="block px-3 py-2 rounded-xl text-base font-medium text-primary hover:bg-white/60">Get the App</a>
@@ -122,60 +119,6 @@ const Features = () => {
             <FeatureCard key={i} index={i} {...feature} />
           ))}
         </div>
-      </div>
-    </section>
-  );
-};
-
-const Screenshots = () => {
-  const screenshots = SCREENSHOTS;
-  const points = ["Easy to use", "Fast & Reliable", "Secure & Private", "Cross-platform"];
-
-  return (
-    <section id="screenshots" className="py-16 relative z-10 bg-white overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="relative rounded-3xl border border-primary/15 bg-gradient-to-br from-primary/10 via-primary/5 to-white overflow-hidden px-6 py-12 md:px-12"
-        >
-          <div className="absolute -left-16 bottom-0 w-72 h-72 bg-primary/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute right-10 -top-16 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="relative grid grid-cols-1 lg:grid-cols-[auto_1fr_auto] gap-10 lg:gap-14 items-center">
-            {/* Phone: screens rotate inside a fixed frame */}
-            <PhoneShowcase screens={screenshots} className="my-8" />
-
-            {/* Text */}
-            <div>
-              <div className="h-1 w-24 rounded-full bg-primary mb-4" />
-              <p className="text-lg font-semibold text-foreground mb-2">App Experience</p>
-              <h2 className="text-2xl md:text-3xl font-bold tracking-tight leading-snug text-foreground mb-4">
-                A beautiful and intuitive interface designed to help you focus on what matters most.
-              </h2>
-              <p className="text-muted-foreground mb-7 max-w-md">
-                Simple, elegant and easy to use — Hisaabi brings all the essential features at your fingertips.
-              </p>
-              <a href="#download" onClick={(e) => { e.preventDefault(); document.getElementById('download')?.scrollIntoView({ behavior: 'smooth' }); }}>
-                <Button className="h-12 px-7 rounded-full bg-gradient-to-r from-emerald-700 to-emerald-500 text-white shadow-md">
-                  Download Hisaabi <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </a>
-            </div>
-
-            {/* Points */}
-            <ul className="space-y-4 lg:pl-4">
-              {points.map((t) => (
-                <li key={t} className="flex items-center gap-3">
-                  <CheckCircle2 className="h-6 w-6 fill-primary text-white shrink-0" />
-                  <span className="font-medium text-foreground">{t}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </motion.div>
       </div>
     </section>
   );
@@ -549,7 +492,6 @@ function App() {
       <main className="pt-16">
         <Support />
         <Features />
-        <Screenshots />
         <About />
         <Download />
       </main>
