@@ -286,7 +286,7 @@ const Support = () => {
             </div>
 
             <div className="flex flex-wrap gap-3">
-              <a href="https://rzp.io/rzp/muhasabah-app" target="_blank" rel="noreferrer">
+              <a href="https://rzp.io/rzp/hisaabi-app" target="_blank" rel="noreferrer">
                 <Button className="h-12 px-7 text-base rounded-full shadow-md cursor-pointer">
                   <RazorpayMark className="mr-2 h-5 w-5" /> Razorpay Payment
                 </Button>
