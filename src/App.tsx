@@ -171,6 +171,14 @@ const About = () => {
   );
 };
 
+// Razorpay-style slanted mark (simplified inline SVG, no external asset)
+const RazorpayMark = ({ className = "" }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden fill="currentColor">
+    <path d="M9.4 4 5.8 17.2 2 20.6 8.6 20.6 11.7 9.3 20.2 4Z" />
+    <path d="M13.8 10.6 10.9 20.6 15.4 20.6 19.5 6.4Z" opacity=".75" />
+  </svg>
+);
+
 // Large upright phone with rotating app screens over a green design (rings, glow, dots).
 const PhoneShowcase = ({ screens, className = "" }: { screens: string[]; className?: string }) => {
   const [idx, setIdx] = React.useState(0);
@@ -279,12 +287,12 @@ const Support = () => {
 
             <div className="flex flex-wrap gap-3">
               <a href="https://rzp.io/rzp/muhasabah-app" target="_blank" rel="noreferrer">
-                <Button className="h-12 px-7 text-base rounded-full shadow-md">
-                  <Heart className="mr-2 h-5 w-5" /> Support Now
+                <Button className="h-12 px-7 text-base rounded-full shadow-md cursor-pointer">
+                  <RazorpayMark className="mr-2 h-5 w-5" /> Razorpay Payment
                 </Button>
               </a>
               <a href="https://hisaabi.faith" target="_blank" rel="noreferrer">
-                <Button variant="outline" className="h-12 px-7 text-base rounded-full border-primary text-primary hover:bg-primary/10">
+                <Button variant="outline" className="h-12 px-7 text-base rounded-full border-primary text-primary hover:bg-primary/10 cursor-pointer">
                   <Globe className="mr-2 h-5 w-5" /> Web Edition
                 </Button>
               </a>
